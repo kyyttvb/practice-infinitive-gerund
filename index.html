@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AGENT TRAINING WORKBOOK: Infinitive &amp; Gerund</title>
+<link rel="icon" type="image/png" href="favicon.png">
+  <!-- Google Fonts: Courier Prime (typewriter/dossier) & Inter (clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            mono: ['"Courier Prime"', 'Courier New', 'monospace'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            manila: {
+              bg: '#F5F1E8',
+              tab: '#EBE4D4',
+              border: '#D8CFC0',
+            },
+            ink: {
+              dark: '#1F242A',
+              muted: '#57606A',
+              navy: '#1E3A5F',
+              crimson: '#B91C1C',
+              green: '#15803D',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F5F1E8;
+      color: #1F242A;
+      background-image:
+        radial-gradient(rgba(30, 58, 95, 0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .stamp-badge {
+      border: 2px solid #B91C1C;
+      color: #B91C1C;
+      font-family: 'Courier Prime', monospace;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transform: rotate(-2deg);
+    }
+
+    .folder-tab {
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .folder-tab.active {
+      background-color: #FFFFFF;
+      border-color: #D8CFC0;
+      border-bottom-color: #FFFFFF;
+      color: #1E3A5F;
+      font-weight: 700;
+      box-shadow: 0 -2px 6px rgba(31, 36, 42, 0.04);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EBE4D4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C4B8A3;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #1E3A5F;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- =========================================================
+       TOP HEADER & AGENT DASHBOARD
+  ========================================================== -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-manila-border sticky top-0 z-30 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand / Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-ink-navy text-white flex items-center justify-center shrink-0 shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[11px] font-bold tracking-widest text-ink-crimson uppercase">CASEBOOK // B1–B2</span>
+              <span class="hidden sm:inline-block stamp-badge text-[10px] px-1.5 py-0.5 rounded">FIELD PRACTICE</span>
+            </div>
+            <h1 class="text-base sm:text-xl font-extrabold text-ink-dark tracking-tight">
+              AGENT TRAINING WORKBOOK: <span class="text-ink-navy">Infinitive &amp; Gerund</span>
+            </h1>
+          </div>
+        </div>
+
+        <!-- Right Controls: Cheat Sheet + Rank -->
+        <div class="flex items-center gap-2.5">
+          <button id="openRulesBtn" type="button"
+            class="px-3.5 py-2 rounded-lg bg-manila-bg hover:bg-manila-tab border border-manila-border text-ink-navy font-mono text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            <span>Grammar Dossier</span>
+          </button>
+          <div id="rankBadge" class="px-3 py-2 rounded-lg bg-ink-navy text-white font-mono text-xs font-bold tracking-wide shadow-sm">
+            RANK: RECRUIT
+          </div>
+        </div>
+      </div>
+
+      <!-- Overall Progress Bar & Live Score -->
+      <div class="mt-3 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+        <div class="flex-1 h-2.5 bg-manila-tab rounded-full overflow-hidden border border-manila-border/70">
+          <div id="overallProgressBar" class="h-full bg-gradient-to-r from-ink-navy via-blue-700 to-ink-green transition-all duration-300" style="width: 0%;"></div>
+        </div>
+        <div class="flex items-center justify-between sm:justify-end gap-4 font-mono text-xs font-bold text-ink-muted shrink-0">
+          <span id="overallScoreText" class="text-ink-dark">0 / 80 SOLVED</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN WORKBOOK CONTAINER
+  ========================================================== -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-6">
+
+    <!-- MISSION FOLDER TABS -->
+    <div id="missionTabs" class="flex items-end gap-1.5 overflow-x-auto pb-0 px-1" role="tablist" aria-label="Missions">
+      <!-- Populated dynamically via JS -->
+    </div>
+
+    <!-- ACTIVE MISSION CASE FILE CARD -->
+    <section id="missionStage" class="bg-white border border-manila-border rounded-b-2xl rounded-tr-2xl shadow-md p-5 sm:p-8 relative">
+      <!-- Populated dynamically via JS -->
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="max-w-5xl w-full mx-auto px-6 py-5 text-center font-mono text-xs text-ink-muted">
+    CLASSIFIED GRAMMAR DIVISION // 8 MISSIONS • 80 SENTENCES // COMPLETE ALL CASE FILES TO REACH MASTER SPY RANK
+  </footer>
+
+  <!-- =========================================================
+       GRAMMAR DOSSIER / CHEAT SHEET MODAL
+  ========================================================== -->
+  <div id="rulesModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink-dark/50 backdrop-blur-xs">
+    <div class="bg-white border-2 border-manila-border rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-manila-bg border-b border-manila-border flex items-center justify-between">
+        <div>
+          <p class="font-mono text-[11px] font-bold text-ink-crimson tracking-widest uppercase">QUICK REFERENCE</p>
+          <h2 class="text-lg font-extrabold text-ink-navy">Grammar Dossier: Infinitive &amp; Gerund</h2>
+        </div>
+        <button id="closeRulesBtn" type="button" aria-label="Close Grammar Dossier"
+          class="p-2 rounded-lg hover:bg-manila-tab text-ink-muted hover:text-ink-dark transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-6 text-sm text-ink-dark">
+        <!-- Table 1: The 3 Forms -->
+        <div class="overflow-x-auto rounded-xl border border-manila-border">
+          <table class="w-full text-left border-collapse min-w-[540px]">
+            <thead>
+              <tr class="bg-manila-bg border-b border-manila-border font-mono text-xs uppercase text-ink-navy">
+                <th class="p-3">Form</th>
+                <th class="p-3">When to Use</th>
+                <th class="p-3">Key Trigger Words</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-manila-border/70">
+              <tr>
+                <td class="p-3 font-bold text-ink-navy font-mono">To-Infinitive<br /><span class="text-xs font-normal text-ink-muted">(to + verb)</span></td>
+                <td class="p-3">Purpose (why?), after adjectives, after question words (except <em>why</em>), with <em>too / enough</em>, passive <em>be made to</em>.</td>
+                <td class="p-3 font-mono text-xs text-ink-muted">decide, refuse, promise, manage, afford, expect, offer, seem, warn sb (not) to, be allowed to</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-ink-crimson font-mono">Bare Infinitive<br /><span class="text-xs font-normal text-ink-muted">(verb, no "to")</span></td>
+                <td class="p-3">After modal verbs, active <em>make / let + object</em>, <em>had better</em>, <em>would rather</em>, <em>why not</em>, perception verbs (complete action).</td>
+                <td class="p-3 font-mono text-xs text-ink-muted">must, should, might, can, let, make (active), had better, would rather, see/hear sb do</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-ink-green font-mono">Gerund<br /><span class="text-xs font-normal text-ink-muted">(verb + -ing)</span></td>
+                <td class="p-3">As subject/object, after <strong>ALL prepositions</strong> (including <em>look forward to, be used to</em>), after phrasal verbs.</td>
+                <td class="p-3 font-mono text-xs text-ink-muted">avoid, admit, deny, suggest, risk, keep, finish, can't stand, insist on, accuse of, instead of, without, give up</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Table 2: Double Agents -->
+        <div>
+          <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-ink-crimson mb-2">Double Agents (Verbs That Change Meaning)</h3>
+          <div class="overflow-x-auto rounded-xl border border-manila-border">
+            <table class="w-full text-left border-collapse min-w-[540px] text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-manila-bg border-b border-manila-border font-mono text-xs uppercase text-ink-navy">
+                  <th class="p-2.5">Verb</th>
+                  <th class="p-2.5">+ To-Infinitive</th>
+                  <th class="p-2.5">+ Gerund (-ing)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-manila-border/70">
+                <tr>
+                  <td class="p-2.5 font-mono font-bold text-ink-crimson">STOP</td>
+                  <td class="p-2.5">Pause one action to do another (<em>stopped to check</em>)</td>
+                  <td class="p-2.5">Quit an action completely (<em>stopped working</em>)</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-mono font-bold text-ink-crimson">REMEMBER</td>
+                  <td class="p-2.5">Don't forget a future task (<em>remember to lock</em>)</td>
+                  <td class="p-2.5">Have a memory of the past (<em>remember meeting</em>)</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-mono font-bold text-ink-crimson">FORGET</td>
+                  <td class="p-2.5">Fail to do a task (<em>forgot to send</em>)</td>
+                  <td class="p-2.5">Lose a memory of a past event (<em>never forget seeing</em>)</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-mono font-bold text-ink-crimson">TRY</td>
+                  <td class="p-2.5">Make a hard effort (<em>tried to pick the lock</em>)</td>
+                  <td class="p-2.5">Test an idea / experiment (<em>try using a new code</em>)</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-mono font-bold text-ink-crimson">REGRET</td>
+                  <td class="p-2.5">Give formal bad news (<em>regret to inform you</em>)</td>
+                  <td class="p-2.5">Feel sorry about a past mistake (<em>regrets trusting him</em>)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-3 bg-manila-bg border-t border-manila-border flex justify-end">
+        <button id="closeRulesFooterBtn" type="button" class="px-4 py-2 rounded-lg bg-ink-navy hover:bg-slate-800 text-white font-mono text-xs font-bold transition">
+          CLOSE DOSSIER
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       WORKBOOK DATA & APPLICATION LOGIC
+  ========================================================== -->
+  <script>
+    // =========================================================
+    // 1. COMPLETE DATA FOR ALL 8 MISSIONS (80 SENTENCES TOTAL)
+    // =========================================================
+    const MISSIONS = [
+      // ---------------- MISSION 1: MULTIPLE CHOICE ----------------
+      {
+        id: 1,
+        shortTitle: 'Suspect Lineup',
+        fullTitle: 'Mission 1: Suspect Lineup',
+        type: 'mcq',
+        caseCode: 'CASE FILE #01',
+        instruction: 'Choose the correct verb form (To-Infinitive, Bare Infinitive, or Gerund) to complete each spy report.',
+        items: [
+          {
+            before: 'The undercover agent decided',
+            after: 'the microfilm inside his shoe.',
+            options: ['to hide', 'hide', 'hiding'],
+            answer: 'to hide',
+            explanation: 'The verb "decide" is always followed by a to-infinitive.'
+          },
+          {
+            before: 'Smart spies always avoid',
+            after: 'their real names on the phone.',
+            options: ['to use', 'use', 'using'],
+            answer: 'using',
+            explanation: 'The verb "avoid" is always followed by a gerund (-ing).'
+          },
+          {
+            before: 'You must',
+            after: 'this secret message immediately after reading it.',
+            options: ['to destroy', 'destroy', 'destroying'],
+            answer: 'destroy',
+            explanation: 'Modal verbs like "must" are followed by a bare infinitive (no "to").'
+          },
+          {
+            before: 'The captured suspect refused',
+            after: 'any of the detective’s questions.',
+            options: ['to answer', 'answer', 'answering'],
+            answer: 'to answer',
+            explanation: 'The verb "refuse" is followed by a to-infinitive.'
+          },
+          {
+            before: 'After two hours of questioning, he admitted',
+            after: 'the encrypted laptop.',
+            options: ['to steal', 'steal', 'stealing'],
+            answer: 'stealing',
+            explanation: 'The verb "admit" is followed by a gerund (-ing).'
+          },
+          {
+            before: 'The agency promised',
+            after: 'the witness with a new identity.',
+            options: ['to protect', 'protect', 'protecting'],
+            answer: 'to protect',
+            explanation: 'The verb "promise" is followed by a to-infinitive.'
+          },
+          {
+            before: 'Inspector Grant suggested',
+            after: 'at the train station after midnight.',
+            options: ['to meet', 'meet', 'meeting'],
+            answer: 'meeting',
+            explanation: 'The verb "suggest" is followed by a gerund (-ing).'
+          },
+          {
+            before: 'She somehow managed',
+            after: 'the laser security system in ten seconds.',
+            options: ['to bypass', 'bypass', 'bypassing'],
+            answer: 'to bypass',
+            explanation: 'The verb "manage" is followed by a to-infinitive.'
+          },
+          {
+            before: 'If we call him now, we risk',
+            after: 'our entire undercover operation.',
+            options: ['to blow', 'blow', 'blowing'],
+            answer: 'blowing',
+            explanation: 'The verb "risk" is followed by a gerund (-ing).'
+          },
+          {
+            before: 'Our intelligence team cannot afford',
+            after: 'a single mistake tonight.',
+            options: ['to make', 'make', 'making'],
+            answer: 'to make',
+            explanation: 'The verb "afford" is followed by a to-infinitive.'
+          }
+        ]
+      },
+
+      // ---------------- MISSION 2: FILL IN THE BLANK ----------------
+      {
+        id: 2,
+        shortTitle: 'Wiretap Transcript',
+        fullTitle: 'Mission 2: Wiretap Transcript',
+        type: 'fill',
+        caseCode: 'CASE FILE #02',
+        instruction: 'Type the correct form of the verb in brackets (to-infinitive, bare infinitive, or gerund) to complete the transcript.',
+        items: [
+          {
+            before: 'The hidden microphone was surprisingly easy',
+            verb: 'find',
+            after: 'under the desk.',
+            answers: ['to find'],
+            explanation: 'Use a to-infinitive after adjectives like "easy".'
+          },
+          {
+            before: 'Agent Vega flew to Prague',
+            verb: 'meet',
+            after: 'a mysterious informant.',
+            answers: ['to meet'],
+            explanation: 'Use a to-infinitive to express purpose (why someone does something).'
+          },
+          {
+            before: 'The diplomat strongly denied',
+            verb: 'leak',
+            after: 'the classified files.',
+            answers: ['leaking'],
+            explanation: 'The verb "deny" is always followed by a gerund (-ing).'
+          },
+          {
+            before: 'We expect',
+            verb: 'catch',
+            after: 'the double agent before dawn.',
+            answers: ['to catch'],
+            explanation: 'The verb "expect" is followed by a to-infinitive.'
+          },
+          {
+            before: 'The lookout kept',
+            verb: 'watch',
+            after: 'the back entrance for three hours.',
+            answers: ['watching'],
+            explanation: 'The verb "keep" (meaning continue) is followed by a gerund (-ing).'
+          },
+          {
+            before: 'The director warned him',
+            verb: 'not / tell',
+            after: 'anyone about the mole.',
+            answers: ['not to tell'],
+            explanation: 'Use "warn + object + not + to-infinitive" for negative warnings.'
+          },
+          {
+            before: 'Detective Cole can’t stand',
+            verb: 'wait',
+            after: 'in a cold surveillance van.',
+            answers: ['waiting'],
+            explanation: 'The expression "can’t stand" is followed by a gerund (-ing).'
+          },
+          {
+            before: 'A local informant offered',
+            verb: 'help',
+            after: 'us decode the radio signal.',
+            answers: ['to help'],
+            explanation: 'The verb "offer" is followed by a to-infinitive.'
+          },
+          {
+            before: 'Have you finished',
+            verb: 'check',
+            after: 'the suspect’s passport yet?',
+            answers: ['checking'],
+            explanation: 'The verb "finish" is always followed by a gerund (-ing).'
+          },
+          {
+            before: 'The stranger seemed',
+            verb: 'know',
+            after: 'the secret password already.',
+            answers: ['to know'],
+            explanation: 'The verb "seem" is followed by a to-infinitive.'
+          }
+        ]
+      },
+
+      // ---------------- MISSION 3: DOUBLE AGENTS (2-OPTION TOGGLE) ----------------
+      {
+        id: 3,
+        shortTitle: 'Double Agents',
+        fullTitle: 'Mission 3: Double Agents (Meaning Changers)',
+        type: 'toggle',
+        caseCode: 'CASE FILE #03',
+        instruction: 'These 5 verbs (stop, remember, forget, try, regret) change meaning! Read the detective context carefully and pick the right form.',
+        items: [
+          {
+            before: 'While running through the alley, the spy stopped',
+            after: 'if anyone was following him.',
+            options: ['to check', 'checking'],
+            answer: 'to check',
+            explanation: '"Stop + to-infinitive" means pausing one action in order to do another.'
+          },
+          {
+            before: 'After his cover was blown, he stopped',
+            after: 'for the intelligence agency forever.',
+            options: ['to work', 'working'],
+            answer: 'working',
+            explanation: '"Stop + gerund" means quitting an activity completely.'
+          },
+          {
+            before: 'Please remember',
+            after: 'the vault door before you leave headquarters tonight.',
+            options: ['to lock', 'locking'],
+            answer: 'to lock',
+            explanation: '"Remember + to-infinitive" means not forgetting a future duty or task.'
+          },
+          {
+            before: 'I clearly remember',
+            after: 'that double agent in Berlin five years ago.',
+            options: ['to meet', 'meeting'],
+            answer: 'meeting',
+            explanation: '"Remember + gerund" refers to having a memory of a past event.'
+          },
+          {
+            before: 'Agent Brooks forgot',
+            after: 'the backup signal, so the team waited all night.',
+            options: ['to send', 'sending'],
+            answer: 'to send',
+            explanation: '"Forget + to-infinitive" means failing to do a required task.'
+          },
+          {
+            before: 'I will never forget',
+            after: 'the secret briefcase explode on the bridge.',
+            options: ['to see', 'seeing'],
+            answer: 'seeing',
+            explanation: '"Forget + gerund" refers to losing (or keeping) a memory of a past experience.'
+          },
+          {
+            before: 'He tried',
+            after: 'the heavy steel door, but it was completely jammed.',
+            options: ['to open', 'opening'],
+            answer: 'to open',
+            explanation: '"Try + to-infinitive" means making a difficult effort to achieve something.'
+          },
+          {
+            before: 'The computer won’t unlock. Try',
+            after: 'the suspect’s birthday as the password.',
+            options: ['to enter', 'entering'],
+            answer: 'entering',
+            explanation: '"Try + gerund" means testing an idea or experiment to see if it works.'
+          },
+          {
+            before: 'We regret',
+            after: 'you that Operation Midnight has been cancelled.',
+            options: ['to inform', 'informing'],
+            answer: 'to inform',
+            explanation: '"Regret + to-infinitive" is used to give formal bad news.'
+          },
+          {
+            before: 'The rookie deeply regrets',
+            after: 'his secret code to the fake courier.',
+            options: ['to give', 'giving'],
+            answer: 'giving',
+            explanation: '"Regret + gerund" means feeling sorry about a past mistake.'
+          }
+        ]
+      },
+
+      // ---------------- MISSION 4: PREPOSITION SURVEILLANCE (DROPDOWN) ----------------
+      {
+        id: 4,
+        shortTitle: 'Prepositions',
+        fullTitle: 'Mission 4: Preposition Surveillance',
+        type: 'dropdown',
+        caseCode: 'CASE FILE #04',
+        instruction: 'Select the correct form from each dropdown. Watch out for prepositions and "to" traps like "look forward to" and "be used to"!',
+        items: [
+          {
+            before: 'The chief looks forward to',
+            after: 'your final report tomorrow.',
+            options: ['receive', 'to receive', 'receiving'],
+            answer: 'receiving',
+            explanation: 'In "look forward to", "to" is a preposition, so it takes a gerund (-ing).'
+          },
+          {
+            before: 'The detective insisted on',
+            after: 'every single passenger’s luggage.',
+            options: ['check', 'to check', 'checking'],
+            answer: 'checking',
+            explanation: 'Use a gerund (-ing) after prepositions like "on" (insist on).'
+          },
+          {
+            before: 'They accused the ambassador of',
+            after: 'state secrets to the enemy.',
+            options: ['sell', 'to sell', 'selling'],
+            answer: 'selling',
+            explanation: 'Use a gerund (-ing) after "of" (accuse someone of).'
+          },
+          {
+            before: 'Instead of',
+            after: 'away, the suspect walked calmly toward the exit.',
+            options: ['run', 'to run', 'running'],
+            answer: 'running',
+            explanation: '"Instead of" ends in a preposition, so it is followed by a gerund.'
+          },
+          {
+            before: 'The master thief escaped without',
+            after: 'a single fingerprint behind.',
+            options: ['leave', 'to leave', 'leaving'],
+            answer: 'leaving',
+            explanation: 'Use a gerund (-ing) after the preposition "without".'
+          },
+          {
+            before: 'The police never gave up',
+            after: 'for the missing cipher book.',
+            options: ['search', 'to search', 'searching'],
+            answer: 'searching',
+            explanation: 'Phrasal verbs like "give up" are followed by a gerund (-ing).'
+          },
+          {
+            before: 'Agent Lin is extremely good at',
+            after: 'complex radio codes.',
+            options: ['decode', 'to decode', 'decoding'],
+            answer: 'decoding',
+            explanation: 'Adjective + preposition ("good at") is followed by a gerund.'
+          },
+          {
+            before: 'Our hackers finally succeeded in',
+            after: 'the hidden server.',
+            options: ['locate', 'to locate', 'locating'],
+            answer: 'locating',
+            explanation: 'Use a gerund (-ing) after "in" (succeed in).'
+          },
+          {
+            before: 'The junior officer apologized for',
+            after: 'late to the briefing.',
+            options: ['arrive', 'to arrive', 'arriving'],
+            answer: 'arriving',
+            explanation: 'Use a gerund (-ing) after "for" (apologize for).'
+          },
+          {
+            before: 'As a veteran spy, she is used to',
+            after: 'under extreme pressure.',
+            options: ['work', 'to work', 'working'],
+            answer: 'working',
+            explanation: '"Be used to" (accustomed to) takes a gerund (-ing), unlike "used to + verb" (past habit).'
+          }
+        ]
+      },
+
+      // ---------------- MISSION 5: BARE INFINITIVE TRAPS (CHIPS) ----------------
+      {
+        id: 5,
+        shortTitle: 'Bare Inf. Traps',
+        fullTitle: 'Mission 5: Undercover HQ — Bare Infinitive Traps',
+        type: 'chips',
+        caseCode: 'CASE FILE #05',
+        instruction: 'Click the right chip for each sentence. Watch out for active vs. passive traps (made sb do vs. was made to do)!',
+        items: [
+          {
+            before: 'The interrogators made the double agent',
+            after: 'everything he knew.',
+            options: ['confess', 'to confess', 'confessing'],
+            answer: 'confess',
+            explanation: 'Active "make + object" is followed by a bare infinitive (no "to").'
+          },
+          {
+            before: 'The security guard refused to let us',
+            after: 'the restricted floor.',
+            options: ['enter', 'to enter', 'entering'],
+            answer: 'enter',
+            explanation: '"Let + object" is always followed by a bare infinitive.'
+          },
+          {
+            before: 'We had better',
+            after: 'this safe house before the enemy arrives.',
+            options: ['leave', 'to leave', 'leaving'],
+            answer: 'leave',
+            explanation: 'The expression "had better" is followed by a bare infinitive.'
+          },
+          {
+            before: 'I would rather',
+            after: 'alone on this dangerous assignment.',
+            options: ['work', 'to work', 'working'],
+            answer: 'work',
+            explanation: '"Would rather" is followed by a bare infinitive.'
+          },
+          {
+            before: 'Be careful — that informant might',
+            after: 'us to the other side.',
+            options: ['betray', 'to betray', 'betraying'],
+            answer: 'betray',
+            explanation: 'Modal verbs like "might" always take a bare infinitive.'
+          },
+          {
+            before: 'From the rooftop, I saw the courier',
+            after: 'the envelope into the mailbox.',
+            options: ['drop', 'to drop', 'dropped'],
+            answer: 'drop',
+            explanation: 'Perception verbs ("see, hear, watch") take a bare infinitive for a complete action.'
+          },
+          {
+            before: 'Why not',
+            after: 'the station chief for backup right now?',
+            options: ['call', 'to call', 'calling'],
+            answer: 'call',
+            explanation: 'Suggestions with "Why not..." are followed by a bare infinitive.'
+          },
+          {
+            before: 'During the trial, the suspect was made',
+            after: 'his real identity.',
+            options: ['reveal', 'to reveal', 'revealing'],
+            answer: 'to reveal',
+            explanation: 'TRAP! In the passive voice ("be made"), we MUST use a to-infinitive.'
+          },
+          {
+            before: 'Rookie agents are not allowed',
+            after: 'the top-secret archive alone.',
+            options: ['access', 'to access', 'accessing'],
+            answer: 'to access',
+            explanation: '"Be allowed" is always followed by a to-infinitive.'
+          },
+          {
+            before: 'You should',
+            after: 'your radio on silent mode during the stakeout.',
+            options: ['keep', 'to keep', 'keeping'],
+            answer: 'keep',
+            explanation: 'The modal verb "should" is followed by a bare infinitive.'
+          }
+        ]
+      },
+
+      // ---------------- MISSION 6: SPOT & FIX THE FORGERY (ERROR CORRECTION) ----------------
+      {
+        id: 6,
+        shortTitle: 'Fix the Forgery',
+        fullTitle: 'Mission 6: Spot & Fix the Forgery',
+        type: 'error',
+        caseCode: 'CASE FILE #06',
+        instruction: 'Each spy report contains ONE red-underlined grammar mistake. Type only the corrected verb form in the box.',
+        items: [
+          {
+            before: 'The chief made the rookie',
+            wrong: 'to write',
+            after: 'a full report before midnight.',
+            answers: ['write'],
+            explanation: 'Active "make + person" takes a bare infinitive ("write"), not "to write".'
+          },
+          {
+            before: 'You should avoid',
+            wrong: 'to talk',
+            after: 'to strangers at the embassy.',
+            answers: ['talking'],
+            explanation: '"Avoid" is always followed by a gerund ("talking").'
+          },
+          {
+            before: 'We look forward to',
+            wrong: 'meet',
+            after: 'our new contact in Vienna.',
+            answers: ['meeting'],
+            explanation: '"Look forward to" ends with a preposition, so it requires a gerund ("meeting").'
+          },
+          {
+            before: 'Every agent must',
+            wrong: 'to destroy',
+            after: 'old codebooks immediately.',
+            answers: ['destroy'],
+            explanation: 'Modal verbs like "must" take a bare infinitive ("destroy").'
+          },
+          {
+            before: 'The double agent decided',
+            wrong: 'leaving',
+            after: 'the country on a night train.',
+            answers: ['to leave'],
+            explanation: '"Decide" is followed by a to-infinitive ("to leave").'
+          },
+          {
+            before: 'She slipped past the guards without',
+            wrong: 'to make',
+            after: 'a single sound.',
+            answers: ['making'],
+            explanation: 'Prepositions like "without" are always followed by a gerund ("making").'
+          },
+          {
+            before: 'Don’t let the suspect',
+            wrong: 'to escape',
+            after: 'through the side door!',
+            answers: ['escape'],
+            explanation: '"Let + object" takes a bare infinitive ("escape").'
+          },
+          {
+            before: 'The diplomat denied',
+            wrong: 'to take',
+            after: 'the secret envelope.',
+            answers: ['taking'],
+            explanation: '"Deny" is always followed by a gerund ("taking").'
+          },
+          {
+            before: 'The iron safe was too heavy',
+            wrong: 'lifting',
+            after: 'without a crane.',
+            answers: ['to lift'],
+            explanation: 'The structure "too + adjective" is followed by a to-infinitive ("to lift").'
+          },
+          {
+            before: 'We had better',
+            wrong: 'to hide',
+            after: 'the microfilm before they search the room.',
+            answers: ['hide'],
+            explanation: '"Had better" is always followed by a bare infinitive ("hide").'
+          }
+        ]
+      },
+
+      // ---------------- MISSION 7: DECODE THE CIPHER (TRANSFORMATION) ----------------
+      {
+        id: 7,
+        shortTitle: 'Decode Cipher',
+        fullTitle: 'Mission 7: Decode the Cipher (Transformations)',
+        type: 'transform',
+        caseCode: 'CASE FILE #07',
+        instruction: 'Complete the second sentence so it has the same meaning as the first, using the keyword in brackets (1–4 words).',
+        items: [
+          {
+            source: 'It is impossible to open this vault without the key.',
+            keyword: 'IMPOSSIBLE',
+            before: 'This vault is impossible',
+            after: 'without the key.',
+            answers: ['to open'],
+            explanation: 'Adjectives like "impossible" are followed by a to-infinitive ("to open").'
+          },
+          {
+            source: '“Don’t trust Agent X,” she told me.',
+            keyword: 'WARNED',
+            before: 'She warned me',
+            after: 'Agent X.',
+            answers: ['not to trust'],
+            explanation: 'Use "warn + object + not + to-infinitive" for negative warnings.'
+          },
+          {
+            source: 'I am sorry that I lied to the agency.',
+            keyword: 'REGRET',
+            before: 'I regret',
+            after: 'to the agency.',
+            answers: ['lying', 'having lied'],
+            explanation: '"Regret + gerund" expresses sorrow about a past action.'
+          },
+          {
+            source: 'My boss forced me to hand over my badge.',
+            keyword: 'MADE',
+            before: 'My boss made me',
+            after: 'my badge.',
+            answers: ['hand over', 'hand'],
+            explanation: 'Active "make + object" is followed by a bare infinitive ("hand over").'
+          },
+          {
+            source: 'He no longer works for the enemy.',
+            keyword: 'STOPPED',
+            before: 'He has stopped',
+            after: 'for the enemy.',
+            answers: ['working'],
+            explanation: '"Stop + gerund" means quitting an activity permanently.'
+          },
+          {
+            source: 'She went to London because she wanted to find the mole.',
+            keyword: 'FIND',
+            before: 'She went to London',
+            after: 'the mole.',
+            answers: ['to find', 'in order to find'],
+            explanation: 'Use a to-infinitive ("to find") to express purpose.'
+          },
+          {
+            source: 'I can’t wait to see the decoded files.',
+            keyword: 'LOOKING',
+            before: 'I am looking forward to',
+            after: 'the decoded files.',
+            answers: ['seeing'],
+            explanation: '"Look forward to" is followed by a gerund ("seeing").'
+          },
+          {
+            source: '“Let’s check the security cameras,” the detective said.',
+            keyword: 'SUGGESTED',
+            before: 'The detective suggested',
+            after: 'the security cameras.',
+            answers: ['checking'],
+            explanation: '"Suggest" is followed directly by a gerund ("checking").'
+          },
+          {
+            source: 'You should leave the building right now.',
+            keyword: 'BETTER',
+            before: 'You had better',
+            after: 'the building right now.',
+            answers: ['leave'],
+            explanation: '"Had better" is followed by a bare infinitive ("leave").'
+          },
+          {
+            source: 'He said he didn’t steal the blueprint.',
+            keyword: 'DENIED',
+            before: 'He denied',
+            after: 'the blueprint.',
+            answers: ['stealing', 'having stolen'],
+            explanation: '"Deny" is followed by a gerund ("stealing").'
+          }
+        ]
+      },
+
+      // ---------------- MISSION 8: THE FINAL CASE FILE (CONNECTED STORY CLOZE) ----------------
+      {
+        id: 8,
+        shortTitle: 'Final Case File',
+        fullTitle: 'Mission 8: The Final Case File (Vienna Operation)',
+        type: 'story',
+        caseCode: 'CASE FILE #08',
+        instruction: 'Read the complete 10-sentence detective story and choose the correct verb form for each numbered gap.',
+        items: [
+          {
+            before: 'Last Friday, Inspector Reed flew to Vienna',
+            after: 'a notorious double agent known as The Falcon.',
+            options: ['to catch', 'catch', 'catching'],
+            answer: 'to catch',
+            explanation: 'Use a to-infinitive ("to catch") to show purpose.'
+          },
+          {
+            before: 'The agency had warned him',
+            after: 'anyone at the local embassy.',
+            options: ['not to trust', 'not trust', 'not trusting'],
+            answer: 'not to trust',
+            explanation: '"Warn + object" is followed by "not + to-infinitive".'
+          },
+          {
+            before: 'Reed avoided',
+            after: 'the main hotel entrance so nobody would spot him.',
+            options: ['to use', 'use', 'using'],
+            answer: 'using',
+            explanation: '"Avoid" is always followed by a gerund (-ing).'
+          },
+          {
+            before: 'Inside the lobby, he saw a tall man in a grey coat',
+            after: 'a silver briefcase under a table.',
+            options: ['to slide', 'slide', 'slid'],
+            answer: 'slide',
+            explanation: 'Perception verb "see + object" takes a bare infinitive for a complete action.'
+          },
+          {
+            before: 'Reed knew he must',
+            after: 'quickly before the suspect disappeared.',
+            options: ['to act', 'act', 'acting'],
+            answer: 'act',
+            explanation: 'Modal verbs like "must" take a bare infinitive.'
+          },
+          {
+            before: 'He walked over without',
+            after: 'any noise and blocked the exit.',
+            options: ['to make', 'make', 'making'],
+            answer: 'making',
+            explanation: 'Use a gerund (-ing) after the preposition "without".'
+          },
+          {
+            before: 'The Falcon tried',
+            after: 'through the kitchen, but two officers were waiting there.',
+            options: ['to escape', 'escape', 'escaping'],
+            answer: 'to escape',
+            explanation: '"Try + to-infinitive" means making a hard effort to do something.'
+          },
+          {
+            before: 'At first, the suspect denied',
+            after: 'anything about the stolen blueprints.',
+            options: ['to know', 'know', 'knowing'],
+            answer: 'knowing',
+            explanation: '"Deny" is always followed by a gerund (-ing).'
+          },
+          {
+            before: 'However, Reed made him',
+            after: 'the briefcase, revealing the secret files inside.',
+            options: ['to open', 'open', 'opening'],
+            answer: 'open',
+            explanation: 'Active "make + object" takes a bare infinitive ("open").'
+          },
+          {
+            before: 'Now the inspector looks forward to',
+            after: 'home to London for a well-earned rest.',
+            options: ['to return', 'return', 'returning'],
+            answer: 'returning',
+            explanation: '"Look forward to" takes a gerund (-ing) because "to" is a preposition.'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================
+    // 2. APPLICATION STATE
+    // =========================================================
+    let activeMissionIdx = 0;
+    // Store user answers & checked status per mission
+    const state = MISSIONS.map((m) => ({
+      answers: Array(m.items.length).fill(''),
+      checked: false,
+      score: 0
+    }));
+
+    const missionTabsEl = document.getElementById('missionTabs');
+    const missionStageEl = document.getElementById('missionStage');
+    const overallProgressBar = document.getElementById('overallProgressBar');
+    const overallScoreText = document.getElementById('overallScoreText');
+    const rankBadge = document.getElementById('rankBadge');
+
+    // Helper: normalize text input for fair comparison
+    function normalizeText(str) {
+      return (str || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    // Check if a single item is correct
+    function isItemCorrect(mission, itemIdx, userVal) {
+      const item = mission.items[itemIdx];
+      if (!userVal) return false;
+      if (mission.type === 'fill' || mission.type === 'error' || mission.type === 'transform') {
+        const clean = normalizeText(userVal);
+        return item.answers.some((ans) => normalizeText(ans) === clean);
+      }
+      return userVal === item.answer;
+    }
+
+    // =========================================================
+    // 3. RENDER TOP DASHBOARD & TABS
+    // =========================================================
+    function updateDashboard() {
+      const totalScore = state.reduce((sum, s) => sum + s.score, 0);
+      const totalItems = MISSIONS.length * 10;
+      const pct = Math.round((totalScore / totalItems) * 100);
+
+      overallProgressBar.style.width = `${pct}%`;
+      overallScoreText.textContent = `${totalScore} / ${totalItems} SOLVED`;
+
+      let rank = 'RECRUIT';
+      if (totalScore >= 72) rank = 'MASTER SPY';
+      else if (totalScore >= 55) rank = 'SENIOR OPERATIVE';
+      else if (totalScore >= 35) rank = 'DETECTIVE';
+      else if (totalScore >= 15) rank = 'FIELD AGENT';
+
+      rankBadge.textContent = `RANK: ${rank}`;
+    }
+
+    function renderTabs() {
+      missionTabsEl.innerHTML = '';
+      MISSIONS.forEach((m, idx) => {
+        const st = state[idx];
+        const isActive = idx === activeMissionIdx;
+        const isPerfect = st.checked && st.score === 10;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.role = 'tab';
+        btn.setAttribute('aria-selected', isActive);
+        btn.className = `folder-tab shrink-0 px-3.5 py-2.5 rounded-t-xl border text-xs font-mono flex items-center gap-2 ${
+          isActive
+            ? 'active'
+            : 'bg-manila-tab/80 border-manila-border/80 text-ink-muted hover:bg-manila-tab hover:text-ink-dark'
+        }`;
+
+        const badgeClass = isPerfect
+          ? 'bg-ink-green text-white'
+          : st.checked
+          ? 'bg-ink-navy/10 text-ink-navy'
+          : 'bg-manila-border/50 text-ink-muted';
+
+        btn.innerHTML = `
+          <span>M${m.id}</span>
+          <span class="hidden md:inline font-sans font-semibold">${m.shortTitle}</span>
+          <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${badgeClass}">
+            ${isPerfect ? '✓ 10/10' : `${st.score}/10`}
+          </span>
+        `;
+
+        btn.addEventListener('click', () => {
+          activeMissionIdx = idx;
+          renderTabs();
+          renderMission();
+        });
+
+        missionTabsEl.appendChild(btn);
+      });
+    }
+
+    // =========================================================
+    // 4. RENDER ACTIVE MISSION
+    // =========================================================
+    function renderMission() {
+      const m = MISSIONS[activeMissionIdx];
+      const st = state[activeMissionIdx];
+
+      let html = `
+        <!-- Mission Header -->
+        <div class="flex flex-wrap items-start justify-between gap-4 pb-5 mb-6 border-b border-dashed border-manila-border">
+          <div>
+            <div class="flex items-center gap-2.5 mb-1">
+              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-ink-navy/10 text-ink-navy">${m.caseCode}</span>
+              <span class="font-mono text-xs text-ink-muted">10 SENTENCES</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-ink-dark">${m.fullTitle}</h2>
+            <p class="text-sm text-ink-muted mt-1">${m.instruction}</p>
+          </div>
+          <div class="font-mono text-sm font-bold px-3.5 py-2 rounded-xl border ${
+            st.checked && st.score === 10
+              ? 'bg-green-50 border-ink-green text-ink-green'
+              : 'bg-manila-bg border-manila-border text-ink-navy'
+          }">
+            SCORE: ${st.score} / 10
+          </div>
+        </div>
+      `;
+
+      // Mission Body
+      if (m.type === 'story') {
+        html += renderStoryMission(m, st);
+      } else {
+        html += `<div class="space-y-4">`;
+        m.items.forEach((item, i) => {
+          html += renderStandardItem(m, st, item, i);
+        });
+        html += `</div>`;
+      }
+
+      // Action Buttons Footer
+      html += `
+        <div class="mt-8 pt-5 border-t border-manila-border flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="checkMissionBtn" type="button"
+              class="px-5 py-2.5 rounded-xl bg-ink-navy hover:bg-slate-800 text-white font-mono text-xs sm:text-sm font-bold transition shadow-sm">
+              ✓ CHECK MISSION
+            </button>
+            <button id="showAnswersBtn" type="button"
+              class="px-4 py-2.5 rounded-xl bg-manila-bg hover:bg-manila-tab border border-manila-border text-ink-dark font-mono text-xs sm:text-sm font-bold transition">
+              SHOW ANSWERS
+            </button>
+            <button id="resetMissionBtn" type="button"
+              class="px-4 py-2.5 rounded-xl bg-white hover:bg-red-50 border border-manila-border hover:border-red-300 text-ink-muted hover:text-ink-crimson font-mono text-xs sm:text-sm font-bold transition">
+              ↻ RESET
+            </button>
+          </div>
+          ${
+            activeMissionIdx < MISSIONS.length - 1
+              ? `<button id="nextMissionBtn" type="button"
+                  class="px-5 py-2.5 rounded-xl bg-ink-crimson hover:bg-red-800 text-white font-mono text-xs sm:text-sm font-bold transition shadow-sm">
+                  NEXT MISSION →
+                </button>`
+              : `<span class="font-mono text-xs font-bold text-ink-green">FINAL CASE FILE</span>`
+          }
+        </div>
+      `;
+
+      missionStageEl.innerHTML = html;
+      attachMissionListeners();
+    }
+
+    function renderStandardItem(m, st, item, i) {
+      const userVal = st.answers[i];
+      const correct = st.checked ? isItemCorrect(m, i, userVal) : null;
+
+      let borderClass = 'border-manila-border bg-manila-bg/35';
+      if (st.checked) {
+        borderClass = correct
+          ? 'border-ink-green/60 bg-green-50/60'
+          : 'border-red-400 bg-red-50/50';
+      }
+
+      let interactiveHTML = '';
+
+      // Type 1: Multiple Choice / Toggle / Chips
+      if (m.type === 'mcq' || m.type === 'toggle' || m.type === 'chips') {
+        const btnHTML = item.options
+          .map((opt) => {
+            const isSelected = userVal === opt;
+            let btnStyle = 'bg-white border-manila-border text-ink-dark hover:border-ink-navy hover:text-ink-navy';
+            if (st.checked) {
+              if (opt === item.answer) {
+                btnStyle = 'bg-ink-green text-white border-ink-green font-bold';
+              } else if (isSelected && opt !== item.answer) {
+                btnStyle = 'bg-red-100 text-ink-crimson border-red-400 line-through';
+              } else {
+                btnStyle = 'bg-white/60 border-manila-border/60 text-ink-muted opacity-65';
+              }
+            } else if (isSelected) {
+              btnStyle = 'bg-ink-navy text-white border-ink-navy font-bold shadow-xs';
+            }
+            return `<button type="button" data-q="${i}" data-val="${opt}" class="opt-btn px-3 py-1.5 rounded-lg border font-mono text-xs sm:text-sm transition ${btnStyle}">${opt}</button>`;
+          })
+          .join('');
+
+        interactiveHTML = `
+          <p class="text-sm sm:text-base text-ink-dark leading-relaxed mb-3">
+            <span class="font-mono font-bold text-ink-navy mr-1.5">${String(i + 1).padStart(2, '0')}.</span>
+            ${item.before}
+            <span class="inline-block min-w-[70px] border-b-2 border-dashed border-ink-navy/40 mx-1 text-center font-mono font-bold text-ink-navy">${userVal || '______'}</span>
+            ${item.after}
+          </p>
+          <div class="flex flex-wrap gap-2">${btnHTML}</div>
+        `;
+      }
+
+      // Type 2: Fill in the blank
+      if (m.type === 'fill') {
+        interactiveHTML = `
+          <div class="text-sm sm:text-base text-ink-dark leading-relaxed flex flex-wrap items-center gap-1.5">
+            <span class="font-mono font-bold text-ink-navy mr-1">${String(i + 1).padStart(2, '0')}.</span>
+            <span>${item.before}</span>
+            <input type="text" data-q="${i}" value="${userVal.replace(/"/g, '&quot;')}" placeholder="..."
+              class="text-input w-36 sm:w-40 px-2.5 py-1 rounded-lg border border-manila-border bg-white font-mono text-sm text-ink-navy font-bold focus:outline-none focus:border-ink-navy focus:ring-2 focus:ring-ink-navy/15" />
+            <span class="font-mono text-xs font-bold text-ink-muted bg-manila-tab px-2 py-0.5 rounded">(${item.verb})</span>
+            <span>${item.after}</span>
+          </div>
+        `;
+      }
+
+      // Type 4: Dropdown Select
+      if (m.type === 'dropdown') {
+        const optsHTML = [
+          `<option value="">— select —</option>`,
+          ...item.options.map((opt) => `<option value="${opt}" ${userVal === opt ? 'selected' : ''}>${opt}</option>`)
+        ].join('');
+
+        interactiveHTML = `
+          <div class="text-sm sm:text-base text-ink-dark leading-relaxed flex flex-wrap items-center gap-1.5">
+            <span class="font-mono font-bold text-ink-navy mr-1">${String(i + 1).padStart(2, '0')}.</span>
+            <span>${item.before}</span>
+            <select data-q="${i}" class="select-input px-3 py-1 rounded-lg border border-manila-border bg-white font-mono text-sm font-bold text-ink-navy focus:outline-none focus:border-ink-navy">
+              ${optsHTML}
+            </select>
+            <span>${item.after}</span>
+          </div>
+        `;
+      }
+
+      // Type 6: Error Correction
+      if (m.type === 'error') {
+        interactiveHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p class="text-sm sm:text-base text-ink-dark leading-relaxed">
+              <span class="font-mono font-bold text-ink-navy mr-1.5">${String(i + 1).padStart(2, '0')}.</span>
+              ${item.before}
+              <u class="decoration-ink-crimson decoration-2 underline-offset-4 text-ink-crimson font-semibold mx-0.5">${item.wrong}</u>
+              ${item.after}
+            </p>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="font-mono text-xs text-ink-muted">FIX:</span>
+              <input type="text" data-q="${i}" value="${userVal.replace(/"/g, '&quot;')}" placeholder="correct form"
+                class="text-input w-36 px-2.5 py-1 rounded-lg border border-manila-border bg-white font-mono text-sm text-ink-navy font-bold focus:outline-none focus:border-ink-navy" />
+            </div>
+          </div>
+        `;
+      }
+
+      // Type 7: Sentence Transformation
+      if (m.type === 'transform') {
+        interactiveHTML = `
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2 text-sm text-ink-muted">
+              <span class="font-mono font-bold text-ink-navy">${String(i + 1).padStart(2, '0')}.</span>
+              <span class="italic">"${item.source}"</span>
+              <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-ink-crimson/10 text-ink-crimson">[${item.keyword}]</span>
+            </div>
+            <div class="text-sm sm:text-base text-ink-dark flex flex-wrap items-center gap-1.5 pl-0 sm:pl-6">
+              <span>→ ${item.before}</span>
+              <input type="text" data-q="${i}" value="${userVal.replace(/"/g, '&quot;')}" placeholder="1–4 words"
+                class="text-input w-40 sm:w-44 px-2.5 py-1 rounded-lg border border-manila-border bg-white font-mono text-sm text-ink-navy font-bold focus:outline-none focus:border-ink-navy" />
+              <span>${item.after}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      // Feedback line (shown after checking)
+      let feedbackHTML = '';
+      if (st.checked) {
+        const rightAnswerDisplay = item.answer || item.answers[0];
+        feedbackHTML = `
+          <div class="mt-3 pt-2.5 border-t border-dashed ${correct ? 'border-ink-green/30 text-ink-green' : 'border-red-300 text-ink-crimson'} text-xs sm:text-sm flex items-start gap-2">
+            <span class="font-mono font-bold shrink-0">${correct ? '✓ CORRECT' : `✗ ANSWER: "${rightAnswerDisplay}"`}</span>
+            <span class="text-ink-dark/90">— ${item.explanation}</span>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="p-4 rounded-xl border ${borderClass} transition">
+          ${interactiveHTML}
+          ${feedbackHTML}
+        </div>
+      `;
+    }
+
+    // Type 8: Connected Spy Story Cloze
+    function renderStoryMission(m, st) {
+      let storyParagraphs = `<div class="p-5 sm:p-6 rounded-xl bg-manila-bg/50 border border-dashed border-manila-border leading-loose text-sm sm:text-base text-ink-dark space-y-3">`;
+
+      m.items.forEach((item, i) => {
+        const userVal = st.answers[i];
+        const correct = st.checked ? isItemCorrect(m, i, userVal) : null;
+        const selectBorder = st.checked
+          ? correct
+            ? 'border-ink-green bg-green-50 text-ink-green'
+            : 'border-red-500 bg-red-50 text-ink-crimson'
+          : 'border-manila-border bg-white text-ink-navy';
+
+        const optsHTML = [
+          `<option value="">(${i + 1}) — select —</option>`,
+          ...item.options.map((opt) => `<option value="${opt}" ${userVal === opt ? 'selected' : ''}>${opt}</option>`)
+        ].join('');
+
+        storyParagraphs += `
+          <p>
+            <span class="font-mono text-xs font-bold text-ink-muted mr-1">[${i + 1}]</span>
+            ${item.before}
+            <select data-q="${i}" class="select-input mx-1 px-2.5 py-0.5 rounded-lg border font-mono text-sm font-bold focus:outline-none ${selectBorder}">
+              ${optsHTML}
+            </select>
+            ${item.after}
+          </p>
+        `;
+      });
+
+      storyParagraphs += `</div>`;
+
+      // Explanations list after checking
+      if (st.checked) {
+        storyParagraphs += `<div class="mt-5 space-y-2">
+          <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-ink-navy">CASE FILE ANALYSIS</h3>`;
+        m.items.forEach((item, i) => {
+          const correct = isItemCorrect(m, i, st.answers[i]);
+          storyParagraphs += `
+            <div class="px-3.5 py-2 rounded-lg border text-xs sm:text-sm ${
+              correct ? 'bg-green-50/70 border-ink-green/40 text-ink-green' : 'bg-red-50/70 border-red-300 text-ink-crimson'
+            }">
+              <span class="font-mono font-bold">[${i + 1}] ${correct ? '✓' : `✗ Answer: "${item.answer}"`}</span>
+              <span class="text-ink-dark ml-1">— ${item.explanation}</span>
+            </div>
+          `;
+        });
+        storyParagraphs += `</div>`;
+      }
+
+      return storyParagraphs;
+    }
+
+    // =========================================================
+    // 5. EVENT LISTENERS FOR ACTIVE MISSION
+    // =========================================================
+    function attachMissionListeners() {
+      const m = MISSIONS[activeMissionIdx];
+      const st = state[activeMissionIdx];
+
+      // Option buttons (MCQ / Toggle / Chips)
+      missionStageEl.querySelectorAll('.opt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const qIdx = Number(btn.getAttribute('data-q'));
+          st.answers[qIdx] = btn.getAttribute('data-val');
+          if (st.checked) st.checked = false;
+          renderMission();
+        });
+      });
+
+      // Text inputs (Fill / Error / Transform)
+      missionStageEl.querySelectorAll('.text-input').forEach((input) => {
+        input.addEventListener('input', () => {
+          const qIdx = Number(input.getAttribute('data-q'));
+          st.answers[qIdx] = input.value;
+        });
+      });
+
+      // Dropdowns (Prepositions / Story)
+      missionStageEl.querySelectorAll('.select-input').forEach((sel) => {
+        sel.addEventListener('change', () => {
+          const qIdx = Number(sel.getAttribute('data-q'));
+          st.answers[qIdx] = sel.value;
+        });
+      });
+
+      // Check Mission
+      document.getElementById('checkMissionBtn').addEventListener('click', () => {
+        let score = 0;
+        m.items.forEach((_, idx) => {
+          if (isItemCorrect(m, idx, st.answers[idx])) score++;
+        });
+        st.score = score;
+        st.checked = true;
+        updateDashboard();
+        renderTabs();
+        renderMission();
+      });
+
+      // Show Answers
+      document.getElementById('showAnswersBtn').addEventListener('click', () => {
+        m.items.forEach((item, idx) => {
+          st.answers[idx] = item.answer || item.answers[0];
+        });
+        st.score = m.items.length;
+        st.checked = true;
+        updateDashboard();
+        renderTabs();
+        renderMission();
+      });
+
+      // Reset Mission
+      document.getElementById('resetMissionBtn').addEventListener('click', () => {
+        st.answers = Array(m.items.length).fill('');
+        st.score = 0;
+        st.checked = false;
+        updateDashboard();
+        renderTabs();
+        renderMission();
+      });
+
+      // Next Mission
+      const nextBtn = document.getElementById('nextMissionBtn');
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          activeMissionIdx++;
+          renderTabs();
+          renderMission();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    }
+
+    // =========================================================
+    // 6. GRAMMAR DOSSIER MODAL
+    // =========================================================
+    const rulesModal = document.getElementById('rulesModal');
+    const openRulesBtn = document.getElementById('openRulesBtn');
+    const closeRulesBtn = document.getElementById('closeRulesBtn');
+    const closeRulesFooterBtn = document.getElementById('closeRulesFooterBtn');
+
+    function openModal() {
+      rulesModal.classList.remove('hidden');
+      rulesModal.classList.add('flex');
+    }
+
+    function closeModal() {
+      rulesModal.classList.add('hidden');
+      rulesModal.classList.remove('flex');
+    }
+
+    openRulesBtn.addEventListener('click', openModal);
+    closeRulesBtn.addEventListener('click', closeModal);
+    closeRulesFooterBtn.addEventListener('click', closeModal);
+    rulesModal.addEventListener('click', (e) => {
+      if (e.target === rulesModal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // Initialize App
+    updateDashboard();
+    renderTabs();
+    renderMission();
+  </script>
+</body>
+</html>
